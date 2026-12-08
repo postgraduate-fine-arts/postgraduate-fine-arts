@@ -616,5 +616,18 @@ body.inner header.top .langbtn{color:var(--ink);border-color:var(--ink)}
 .pagehead .sep{margin:0 8px;opacity:.6}
 html[dir=rtl] .pagehead .sep{display:inline-block;transform:scaleX(-1)}
 body.inner main>section:first-of-type{border-top:0;padding-top:28px}
+
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rsearch{position:relative;max-width:640px;margin:0 0 6px}
+.rsearch input{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:13px 90px 13px 22px}
+html[dir=rtl] .rsearch input{padding:13px 22px 13px 90px}
+.rsearch input:focus{border-color:var(--blue);outline:none}
+.rsearch input::-webkit-search-cancel-button{display:none}
+.rsearch button{position:absolute;inset-block:7px;inset-inline-end:8px;font:600 14px var(--body);border:0;border-radius:999px;padding:0 16px;background:var(--blue);color:var(--blue-ink);cursor:pointer}
+.rsearch button[hidden]{display:none}
+.rcount{min-height:1.6em;margin:10px 0 18px;color:var(--muted);font-size:15px}
+#regulations details[hidden]{display:none}
+#regulations li[hidden]{display:none}
+mark.hit{background:#F3D77C;color:#15171F;border-radius:3px;padding:0 2px}
 #explore .card .more{display:inline-block;font-weight:600;text-decoration:none;color:var(--blue)}
 #explore .card .more:hover{text-decoration:underline}
