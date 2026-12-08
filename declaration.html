@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Declaration form · Postgraduate Studies Unit · Faculty of Fine Arts</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Postgraduate Studies Unit · Faculty of Fine Arts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Cairo:wght@400;600;800&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="inner" data-ten="Declaration form · Postgraduate Studies Unit · Faculty of Fine Arts" data-tar="نموذج الإقرار · وحدة الدراسات العليا · كلية الفنون الجميلة">
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">Postgraduate Studies<br>Faculty of Fine Arts</a>
+  <button class="langbtn" id="lang" type="button" aria-label="Switch language">العربية</button><button class="navtoggle" id="navtoggle" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><span></span><span></span><span></span></button><nav aria-label="Main" id="mainnav"><a href="programs.html">Programs</a><a href="apply.html">How to apply</a><a href="declaration.html" aria-current="page">Declaration form</a><a href="forms.html">Forms</a><a href="papers.html">Degree papers</a><a href="regulations.html">Regulations</a><a href="contact.html">Contact</a></nav>
+</div></header>
+
+<main id="top">
+<div class="pagehead"><div class="wrap"><a href="index.html">Home</a><span class="sep">/</span><span>Declaration form</span></div></div>
+<section id="declaration"><div class="wrap">
+  <h2 class="intro">Step 1: Declaration form</h2>
+  <p class="sub intro">Fill in the form on screen, then print it or save it as a PDF, sign it by hand, and hand it in at the Postgraduate Studies Unit office. The form is in Arabic.</p>
+  <div class="intro declbtn"><button type="button" class="btn main open-decl" id="open-decl" lang="ar" data-xen="Postgraduate Admission Declaration Form">نموذج إقرار الالتحاق بالدراسات العليا</button>
+  <p class="note">Opens an interactive form. When you finish, press the print button inside the form and choose “Save as PDF” or a printer.</p></div>
+  <div class="dmodal" id="dmodal" hidden role="dialog" aria-modal="true" aria-label="نموذج إقرار الالتحاق بالدراسات العليا"><div class="dbar no-print"><button type="button" class="dclose" id="dclose" data-xen="✕ Close">✕ إغلاق</button></div>
+  <div class="form-wrapper" dir="rtl" lang="ar">
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <div class="header-text">
+      <h1>نموذج إقرار الالتحاق بالدراسات العليا</h1>
+      <p>كلية الفنون الجميلة – جامعة الإسكندرية &nbsp;|&nbsp; الدراسات العليا</p>
+    </div>
+    <div class="header-logo">
+      جامعة<br>الإسكندرية<br>──<br>كلية الفنون<br>الجميلة
+    </div>
+  </div>
+  <div class="gold-bar"></div>
+
+  <div class="notice no-print" data-xen='<strong>Instructions:</strong> Complete all required fields (*), then press “Print form” to get a printed copy. Sign it by hand and attach it to your application file, then hand the file in at the Postgraduate Studies Unit office.'>
+    <strong>تعليمات:</strong> أكمل جميع الحقول المطلوبة (<span style="color:var(--red)">*</span>) ثم اضغط <strong>«طباعة النموذج»</strong> للحصول على نسخة مطبوعة. يجب التوقيع يدوياً وإرفاق النموذج في ملف التقدم، ثم تسليم الملف ورقياً في مكتب الدراسات العليا.
+  </div>
+
+  <div id="val-summary"></div>
+  <div id="success-msg" data-xen="✔ The form has been checked. You can now print it, sign it, and attach it to your application file.">✔ تم التحقق من النموذج بنجاح. يمكنك الآن طباعته والتوقيع عليه وإرفاقه بملف التقدم.</div>
+
+  <!-- ══════════════════════════════════════
+       SECTION 1 – PERSONAL INFORMATION
+  ══════════════════════════════════════ -->
+  <div class="form-section">
+    <div class="section-header">
+      <div class="section-num">١</div>
+      البيانات الشخصية
+    </div>
+    <div class="section-body">
+
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="field col-full">
+          <label>الاسم رباعي باللغة العربية <span class="req">*</span></label>
+          <input type="text" id="fullname" placeholder="الاسم الأول / الثاني / الثالث / الرابع" required>
+          <span class="error-msg" id="err-fullname">يرجى إدخال الاسم الرباعي كاملاً</span>
+        </div>
+
+        <div class="field">
+          <label>المرحلة الدراسية <span class="req">*</span></label>
+          <select id="stage" required>
+            <option value="">-- اختر المرحلة --</option>
+            <option value="diploma">دبلوم الدراسات العليا</option>
+            <option value="master">ماجستير</option>
+            <option value="phd">دكتوراه</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>القسم العلمي <span class="req">*</span></label>
+          <select id="dept" required>
+            <option value="">-- اختر القسم --</option>
+            <option>العمارة</option>
+            <option>الديكور</option>
+            <option>الجرافيك</option>
+            <option>التصوير</option>
+            <option>النحت</option>
+            <option>الترميم</option>
+            <option>تاريخ الفن</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>التخصص الدقيق <span class="req">*</span></label>
+          <input type="text" id="specialization" placeholder="أدخل التخصص الدقيق">
+        </div>
+
+        <div class="field">
+          <label>رقم الهاتف المحمول <span class="req">*</span></label>
+          <input type="tel" id="phone" placeholder="01xxxxxxxxx" maxlength="11">
+          <span class="error-msg" id="err-phone">رقم الهاتف يجب أن يكون 11 رقماً</span>
+        </div>
+
+        <div class="field">
+          <label>البريد الإلكتروني <span class="req">*</span></label>
+          <input type="email" id="email" placeholder="example@email.com">
+          <span class="error-msg" id="err-email">يرجى إدخال بريد إلكتروني صحيح</span>
+        </div>
+
+        <div class="field">
+          <label>الرقم القومي <span class="req">*</span></label>
+          <input type="text" id="natid" placeholder="14 رقماً" maxlength="14">
+          <span class="error-msg" id="err-natid">الرقم القومي يجب أن يكون 14 رقماً</span>
+        </div>
+
+        <div class="field" id="passport-field">
+          <label>رقم جواز السفر (للوافدين) <span class="req">*</span></label>
+          <input type="text" id="passport" placeholder="رقم الجواز">
+        </div>
+
+        <div class="field col-full">
+          <label>العنوان الحالي بالكامل <span class="req">*</span></label>
+          <input type="text" id="address" placeholder="المحافظة / المدينة / الشارع / رقم المبنى">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>نوع الدراسة <span class="req">*</span></label>
+        <div class="radio-group">
+          <label class="radio-pill"><input type="radio" name="study_type" value="منتظم"> منتظم</label>
+          <label class="radio-pill"><input type="radio" name="study_type" value="معيد"> معيد</label>
+          <label class="radio-pill"><input type="radio" name="study_type" value="مدرس مساعد"> مدرس مساعد</label>
+          <label class="radio-pill"><input type="radio" name="study_type" value="وافد" id="radio-wafid"> وافد</label>
+        </div>
+        <span class="error-msg" id="err-study_type">يرجى اختيار نوع الدراسة</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SECTION 2 – ACADEMIC QUALIFICATIONS
+  ══════════════════════════════════════ -->
+  <div class="form-section">
+    <div class="section-header">
+      <div class="section-num">٢</div>
+      الدرجات العلمية الحاصل عليها
+    </div>
+    <div class="section-body">
+
+      <!-- Bachelor -->
+      <div class="subsection">
+        <div class="subsection-title">أ – البكالوريوس</div>
+        <div class="subsection-body">
+          <div class="grid-4" style="margin-bottom:12px;">
+            <div class="field">
+              <label>الجامعة <span class="req">*</span></label>
+              <input type="text" id="bac-univ" placeholder="اسم الجامعة">
+            </div>
+            <div class="field">
+              <label>الكلية <span class="req">*</span></label>
+              <input type="text" id="bac-fac" placeholder="اسم الكلية">
+            </div>
+            <div class="field">
+              <label>القسم <span class="req">*</span></label>
+              <input type="text" id="bac-dept" placeholder="القسم">
+            </div>
+            <div class="field">
+              <label>سنة التخرج <span class="req">*</span></label>
+              <input type="number" id="bac-year" placeholder="مثال: 2022" min="1970" max="2030">
+            </div>
+          </div>
+
+          <div style="margin-top: 8px;">
+            <label style="display:block; font-size:13px; font-weight:700; color:var(--navy); margin-bottom:6px;">تقدير السنوات</label>
+            <table class="grade-table">
+              <thead>
+                <tr>
+                  <th>إعدادي</th><th>أولى</th><th>ثانية</th><th>ثالثة</th><th>رابعة</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><input type="text" placeholder="التقدير"></td>
+                  <td><input type="text" placeholder="التقدير"></td>
+                  <td><input type="text" placeholder="التقدير"></td>
+                  <td><input type="text" placeholder="التقدير"></td>
+                  <td><input type="text" placeholder="التقدير"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid-2" style="margin-top:12px;">
+            <div class="field">
+              <label>التقدير العام</label>
+              <select id="bac-grade">
+                <option value="">-- اختر --</option>
+                <option>امتياز</option>
+                <option>جيد جداً</option>
+                <option>جيد</option>
+                <option>مقبول</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>التقدير التراكمي (CGPA)</label>
+              <input type="text" id="bac-cgpa" placeholder="مثال: 3.5 / 4.0">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Higher Diploma -->
+      <div class="subsection" id="diploma-section">
+        <div class="subsection-title">ب – دبلوم الدراسات العليا (إن وُجد)</div>
+        <div class="subsection-body">
+          <div class="grid-4">
+            <div class="field">
+              <label>الجامعة</label>
+              <input type="text" placeholder="اسم الجامعة">
+            </div>
+            <div class="field">
+              <label>الكلية</label>
+              <input type="text" placeholder="اسم الكلية">
+            </div>
+            <div class="field">
+              <label>القسم</label>
+              <input type="text" placeholder="القسم">
+            </div>
+            <div class="field">
+              <label>سنة الحصول</label>
+              <input type="number" placeholder="مثال: 2023" min="1970" max="2030">
+            </div>
+          </div>
+          <div class="grid-2" style="margin-top:12px;">
+            <div class="field">
+              <label>التقدير العام</label>
+              <select>
+                <option value="">-- اختر --</option>
+                <option>امتياز</option><option>جيد جداً</option><option>جيد</option><option>مقبول</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>التقدير التراكمي (CGPA)</label>
+              <input type="text" placeholder="مثال: 3.8 / 4.0">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Master's – shown for PhD -->
+      <div class="subsection" id="master-section" style="display:none;">
+        <div class="subsection-title">ج – الماجستير <span style="color:var(--red); font-size:12px;">(مطلوب لطلاب الدكتوراه)</span></div>
+        <div class="subsection-body">
+          <div class="grid-4">
+            <div class="field">
+              <label>الجامعة <span class="req">*</span></label>
+              <input type="text" id="msc-univ" placeholder="اسم الجامعة">
+            </div>
+            <div class="field">
+              <label>الكلية <span class="req">*</span></label>
+              <input type="text" id="msc-fac" placeholder="اسم الكلية">
+            </div>
+            <div class="field">
+              <label>القسم <span class="req">*</span></label>
+              <input type="text" id="msc-dept" placeholder="القسم">
+            </div>
+            <div class="field">
+              <label>سنة الحصول <span class="req">*</span></label>
+              <input type="number" id="msc-year" placeholder="مثال: 2023" min="1970" max="2030">
+            </div>
+          </div>
+          <div class="field" style="margin-top:12px; max-width:50%;">
+            <label>التقدير العام <span class="req">*</span></label>
+            <select id="msc-grade">
+              <option value="">-- اختر --</option>
+              <option>امتياز</option><option>جيد جداً</option><option>جيد</option><option>مقبول</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SECTION 3 – EMPLOYMENT
+  ══════════════════════════════════════ -->
+  <div class="form-section">
+    <div class="section-header">
+      <div class="section-num">٣</div>
+      بيانات جهة العمل
+    </div>
+    <div class="section-body">
+      <div class="field">
+        <label>هل تعمل حالياً؟ <span class="req">*</span></label>
+        <div class="radio-group">
+          <label class="radio-pill">
+            <input type="radio" name="employed" value="yes" id="emp-yes"> نعم
+          </label>
+          <label class="radio-pill">
+            <input type="radio" name="employed" value="no" id="emp-no"> لا
+          </label>
+        </div>
+      </div>
+
+      <div id="employer-section">
+        <hr class="divider">
+        <div class="grid-2">
+          <div class="field">
+            <label>اسم جهة العمل <span class="req">*</span></label>
+            <input type="text" id="emp-name" placeholder="اسم المؤسسة / الجهة">
+          </div>
+          <div class="field">
+            <label>الدولة / المحافظة <span class="req">*</span></label>
+            <input type="text" id="emp-country" placeholder="الدولة أو المحافظة">
+          </div>
+          <div class="field">
+            <label>الوظيفة الحالية <span class="req">*</span></label>
+            <input type="text" id="emp-role" placeholder="المسمى الوظيفي">
+          </div>
+          <div class="field">
+            <label>رقم هاتف جهة العمل</label>
+            <input type="tel" id="emp-phone" placeholder="رقم الهاتف">
+          </div>
+          <div class="field col-full">
+            <label>عنوان جهة العمل</label>
+            <input type="text" id="emp-address" placeholder="عنوان الجهة كاملاً">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SECTION 4 – DECLARATIONS
+  ══════════════════════════════════════ -->
+  <div class="form-section">
+    <div class="section-header">
+      <div class="section-num">٤</div>
+      إقرارات الطالب
+    </div>
+    <div class="section-body">
+      <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">يُرجى قراءة كل إقرار بعناية والموافقة عليه بوضع علامة (✓)</p>
+      <div class="declaration-list">
+
+        <label class="checkbox-label">
+          <input type="checkbox" class="decl" required>
+          <span>أقر بعدم القيد بأي كلية من كليات جامعة الإسكندرية أو أي جامعات جمهورية مصر العربية بذات الدرجة العلمية المتقدم لها.</span>
+        </label>
+
+        <label class="checkbox-label">
+          <input type="checkbox" class="decl" required>
+          <span>أقر بعدم الالتحاق سابقاً بالدرجة العلمية الجامعية المتقدم إليها.</span>
+        </label>
+
+        <label class="checkbox-label">
+          <input type="checkbox" class="decl" required>
+          <span>أقر بعدم شطب قيدي في كلية الفنون الجميلة أو أي كلية أخرى من كليات جمهورية مصر العربية.</span>
+        </label>
+
+        <label class="checkbox-label">
+          <input type="checkbox" class="decl" required>
+          <span>أقر بأنني قمت بتأدية الخدمة العسكرية أو الإعفاء منها (للذكور فقط).</span>
+        </label>
+
+        <label class="checkbox-label">
+          <input type="checkbox" class="decl" required>
+          <span>أقر بتقديم شهادة مستوى اللغة (TOEFL – AUEPT) بحد أدنى للنجاح (score) 60% وفق اللوائح المعمول بها.</span>
+        </label>
+
+        <label class="checkbox-label">
+          <input type="checkbox" class="decl" required>
+          <span>أقر بسداد جميع الرسوم الدراسية المستحقة حسب اللوائح والقوانين.</span>
+        </label>
+
+        <label class="checkbox-label">
+          <input type="checkbox" class="decl" required>
+          <span>أقر بسداد المصروفات الدراسية للمرحلة المتقدم إليها قبل نهاية الأسبوع الثاني من بداية الدراسة في الوقت المحدد.</span>
+        </label>
+
+        <label class="checkbox-label">
+          <input type="checkbox" class="decl" required>
+          <span>أقر بسداد غرامة 100 جنيهاً زيادةً عن كل ساعة دراسية بعد نهاية الأسبوع الثاني من بداية الدراسة طبقاً للائحة المالية.</span>
+        </label>
+
+        <label class="checkbox-label">
+          <input type="checkbox" class="decl" required>
+          <span>أقر بسداد مبلغ 600 جنيهاً عن كل فصل دراسي مصاريف إدارية في حالة إنقطاع التسجيل في أحد الفصول الدراسية (خريف – ربيع).</span>
+        </label>
+
+        <label class="checkbox-label">
+          <input type="checkbox" class="decl" required>
+          <span>أقر بتقديم إفادة بنشر بحث علمي (واحد للماجستير) و (اثنان للدكتوراه) بمجلة الكلية أو أي مجلة علمية أخرى.</span>
+        </label>
+
+        <label class="checkbox-label">
+          <input type="checkbox" class="decl" required>
+          <span>أقر بتسليم شهادة الحصول على دورة أساسيات التحول الرقمي FDTC.</span>
+        </label>
+
+        <label class="checkbox-label">
+          <input type="checkbox" class="decl" required>
+          <span>أقر بإيداع الرسالة بالمكتبة الرقمية بعد الطباعة بمطبعة الجامعة وإحضار ما يفيد ذلك.</span>
+        </label>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SECTION 5 – LEGAL DECLARATION
+  ══════════════════════════════════════ -->
+  <div class="form-section">
+    <div class="section-header">
+      <div class="section-num">٥</div>
+      الإقرار القانوني
+    </div>
+    <div class="section-body">
+
+      <div class="legal-box">
+        كما أتعهد بالالتزام بجميع القوانين واللوائح والقرارات المنظمة للدراسة والامتحانات والرسوم الدراسية المعمول بها بكلية الفنون الجميلة – جامعة الإسكندرية. وفي حالة ثبوت عدم صحة أي من البيانات أو المستندات المقدمة، أو مخالفة أي من الإقرارات والتعهدات الواردة بهذا النموذج، يكون للكلية الحق في إلغاء قيدي وسحب ملفي واعتبار إجراءات التقدم والالتحاق كأن لم تكن، وذلك دون الحاجة إلى إنذار أو اتخاذ أي إجراءات أخرى، ودون أحقيتي في استرداد أي رسوم أو مصروفات سبق سدادها، مع احتفاظ الكلية والجامعة بكافة حقوقهما القانونية والإدارية المقررة في هذا الشأن. كما ألتزم بإخطار إدارة الدراسات العليا فور حدوث أي تعديل أو تغيير يطرأ على البيانات الواردة بهذا الإقرار، وأتحمل كامل المسؤولية القانونية المترتبة على عدم الإخطار.
+      </div>
+
+      <label class="checkbox-label" style="border:1.5px solid var(--gold); border-radius:4px; background:#fffbf0;">
+        <input type="checkbox" id="legal-agree" required>
+        <span style="font-weight:700;">أوافق على جميع ما ورد بالإقرار أعلاه وأقر بصحة جميع البيانات المدخلة.</span>
+      </label>
+
+      <hr class="divider">
+
+      <div class="signature-row">
+        <div class="sig-field">
+          <label>الاسم / <span style="font-weight:400;">Name</span></label>
+          <div class="sig-line" contenteditable="true" style="border:none; border-bottom:1.5px solid #333;"></div>
+        </div>
+        <div class="sig-field">
+          <label>الرقم القومي / <span style="font-weight:400;">National ID</span></label>
+          <div class="sig-line" contenteditable="true" style="border:none; border-bottom:1.5px solid #333;"></div>
+        </div>
+        <div class="sig-field">
+          <label>التاريخ / <span style="font-weight:400;">Date</span></label>
+          <input type="date" id="sig-date" style="border:none; border-bottom:1.5px solid #333; border-radius:0; padding:4px 0; width:100%; font-family:'Cairo',Arial,sans-serif; font-size:13px;">
+        </div>
+      </div>
+
+      <div style="margin-top:24px; padding-top:16px; border-top:2px dashed var(--border);">
+        <p style="font-size:12px; color:var(--muted); margin-bottom:8px; font-weight:700;">التوقيع يدوياً (بعد الطباعة):</p>
+        <div style="border-bottom:1.5px solid #333; height:50px; max-width:260px;"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       ACTION BUTTONS
+  ══════════════════════════════════════ -->
+  <div class="print-btn-bar no-print">
+    <button class="fbtn fbtn-secondary" onclick="resetForm()" data-xen="🔄 Reset">🔄 إعادة تعيين</button>
+    <button class="fbtn fbtn-gold" onclick="validateAndPrint()" data-xen="🖨 Print form">🖨 طباعة النموذج</button>
+    <button class="fbtn fbtn-primary" onclick="validateForm()" data-xen="✔ Review data">✔ مراجعة البيانات</button>
+  </div>
+
+</div></div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">© Faculty of Fine Arts, Postgraduate Studies Unit. All rights reserved.</div></footer>
+
+<script src="assets/ar.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/declaration.js"></script>
+<script>initLang();</script>
+</body>
+</html>
