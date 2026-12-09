@@ -18,16 +18,54 @@ function mark(root,words){
     for(var k=merged.length-1;k>=0;k--){var a=merged[k][0],b=merged[k][1];var mid=node.splitText(a);mid.splitText(b-a);var mk=document.createElement('mark');mk.className='hit';mid.parentNode.replaceChild(mk,mid);mk.appendChild(mid)}
   })
 }
+
+function arN(n,s1,s2,s3,s4){return n+' '+(n===1?s1:n===2?s2:(n>=3&&n<=10)?s3:s4)}
+var fr=document.getElementById('fullres'),fl=document.getElementById('fulllist'),fm=document.getElementById('fullmore'),fn=document.getElementById('fullnote');
+var BN=null,CN=null,BST=0,HITS=[],SHOWN=0,CUR=[];
+function loadByl(){
+  if(BST!==0)return;BST=1;
+  var s=document.createElement('script');s.src='assets/bylaws-data.js';
+  s.onload=function(){BN=BYL.b.map(function(b){return norm(b[1])});BST=2;run()};
+  s.onerror=function(){BST=0;fn.textContent=(typeof LANG!=='undefined'&&LANG==='ar')?'تعذّر تحميل اللائحة الكاملة.':'Could not load the full bylaws.'};
+  document.head.appendChild(s)}
+function snippet(text,words){
+  if(text.length<=420)return text;
+  var nm=nmap(text),pos=-1;
+  for(var i=0;i<words.length;i++){var p=nm.s.indexOf(words[i]);if(p>-1&&(pos<0||p<pos))pos=p}
+  var o=pos<0?0:nm.m[pos],a=Math.max(0,o-140),b=Math.min(text.length,a+420);
+  return(a>0?'… ':'')+text.slice(a,b)+(b<text.length?' …':'')}
+function showMore(){
+  var end=Math.min(HITS.length,SHOWN+30);
+  for(var k=SHOWN;k<end;k++){
+    var h=HITS[k],b=BYL.b[h],li=document.createElement('li'),c=document.createElement('span'),p=document.createElement('p');
+    c.className='ctx';c.lang='ar';c.dir='rtl';c.textContent=BYL.c[b[0]];
+    p.lang='ar';p.dir='rtl';p.textContent=snippet(b[1],CUR);
+    li.appendChild(c);li.appendChild(p);fl.appendChild(li);mark(p,CUR)}
+  SHOWN=end;fm.hidden=SHOWN>=HITS.length}
+function runFull(words,raw,en){
+  if(!words.length){fr.hidden=true;fl.innerHTML='';fm.hidden=true;return}
+  fr.hidden=false;fl.innerHTML='';fm.hidden=true;CUR=words;
+  if(BST!==2){fn.textContent=en?'Searching the full bylaws…':'جارٍ البحث في اللائحة الكاملة…';loadByl();return}
+  var ph=norm(raw).replace(/\s+/g,' ');HITS=[];
+  var sc=[];
+  for(var i=0;i<BN.length;i++){var tn=BN[i];if(words.every(function(w){return tn.indexOf(w)>-1}))sc.push([i,tn.indexOf(ph)>-1?1:0])}
+  sc.sort(function(a,b){return b[1]-a[1]||a[0]-b[0]});
+  HITS=sc.map(function(x){return x[0]});SHOWN=0;
+  var n=HITS.length;
+  fn.textContent=n===0?(en?'No passages found in the full bylaws. The bylaws are written in Arabic, so try Arabic words.':'لم يتم العثور على فقرات في اللائحة الكاملة.'):
+    (en?(n+(n===1?' passage':' passages')+' in the full bylaws (Arabic text).'):(arN(n,'فقرة واحدة','فقرتان','فقرات','فقرة')+' في اللائحة الكاملة.'));
+  showMore()}
+fm.addEventListener('click',showMore);
 function run(){
   var en=(typeof LANG==='undefined'||LANG!=='ar');
   q.placeholder=en?'Search the regulations, e.g. attendance, thesis, credit hours':'ابحث في اللائحة، مثل: الحضور، الرسالة، الساعات المعتمدة';
   q.dir=en?'ltr':'rtl';
-  var raw=q.value.trim(),words=norm(raw).split(/\s+/).filter(Boolean);
+  var raw=q.value.trim(),words=norm(raw).split(/\s+/).filter(Boolean).map(function(w){return w.length>=5&&w.indexOf('ال')===0?w.slice(2):w});
   clr.hidden=!raw;
   unmark(document.getElementById('regulations'));
   if(!words.length){
     det.forEach(function(d,i){d.hidden=false;d.open=DEF[i];[].forEach.call(d.querySelectorAll('li'),function(li){li.hidden=false})});
-    cnt.textContent='';return}
+    cnt.textContent='';runFull([],'',en);return}
   var total=0;
   det.forEach(function(d){
     var sm=d.querySelector('summary'),sn=norm(sm.textContent),lis=[].slice.call(d.querySelectorAll('li'));
@@ -40,7 +78,8 @@ function run(){
     d.hidden=vis===0;d.open=vis>0;total+=vis;
     if(vis){mark(sm,words);lis.forEach(function(li){if(!li.hidden)mark(li,words)})}
   });
-  cnt.textContent=total===0?(en?'No results. Try another word.':'لا توجد نتائج. جرّب كلمة أخرى.'):(en?(total+(total===1?' result':' results')):(total+(total===1?' نتيجة':' نتائج')));
+  cnt.textContent=total===0?(en?'Nothing in the summary below.':'لا شيء في الملخص أدناه.'):(en?(total+(total===1?' result in the summary':' results in the summary')):(arN(total,'نتيجة واحدة','نتيجتان','نتائج','نتيجة')+' في الملخص'));
+  runFull(words,raw,en);
 }
 q.addEventListener('input',run);
 q.addEventListener('keydown',function(e){if(e.key==='Escape'){q.value='';run()}});

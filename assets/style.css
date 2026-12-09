@@ -628,6 +628,12 @@ html[dir=rtl] .rsearch input{padding:13px 22px 13px 90px}
 .rcount{min-height:1.6em;margin:10px 0 18px;color:var(--muted);font-size:15px}
 #regulations details[hidden]{display:none}
 #regulations li[hidden]{display:none}
+#regulations .fullres{margin-top:30px;border-top:1px solid var(--line);padding-top:24px}
+.fullres h3{font:600 24px/1.2 var(--display);margin:0 0 6px}
+.fulllist{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:12px}
+.fulllist li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.fulllist .ctx{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.fulllist p{margin:0;line-height:1.9;font-size:16px}
 mark.hit{background:#F3D77C;color:#15171F;border-radius:3px;padding:0 2px}
 #explore .card .more{display:inline-block;font-weight:600;text-decoration:none;color:var(--blue)}
 #explore .card .more:hover{text-decoration:underline}
